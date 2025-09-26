@@ -1,4 +1,4 @@
-🚀 Cyber Speed Test
+🚀 Internet Speed Test
 An AI-powered, futuristic network speed test application built with modern web technologies.
 
 ✨ Description
@@ -33,7 +33,7 @@ Getting this application up and running is very simple.
 
 Clone the Repository:
 
-git clone [https://github.com/your-username/cyber-speed-test.git](https://github.com/your-username/cyber-speed-test.git)
+git clone [https://github.com/Sam95344/cyber-speed-test.git](https://github.com/Sam95344/cyber-speed-test.git)
 
 Open the File:
 Open the index.html file in your favorite web browser.
