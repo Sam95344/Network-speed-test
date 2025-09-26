@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Internet Speed Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 text-slate-200 main-container">
+
+  <div class="w-full max-w-md glass-card rounded-2xl p-6 md:p-8 space-y-6">
+    
+    <!-- Header -->
+    <header class="text-center">
+        <h1 class="text-2xl font-bold cyber-text text-white tracking-widest uppercase">Internet Speed Test</h1>
+        <p class="text-sm text-purple-300">Analyzing connection to the Grid</p>
+    </header>
+
+    <!-- Gauge -->
+    <div id="gauge-container" class="relative flex justify-center items-center h-48">
+        <svg class="w-full h-full" viewBox="0 0 120 120">
+            <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#a855f7"/>
+                    <stop offset="100%" stop-color="#d946ef"/>
+                </linearGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            <path d="M 30 100 A 40 40 0 1 1 90 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8" stroke-linecap="round" />
+            <path id="gauge-fill" class="gauge-fill" d="M 30 100 A 40 40 0 1 1 90 100" fill="none" stroke="url(#gaugeGradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" filter="url(#glow)" />
+        </svg>
+        <div class="absolute flex flex-col items-center">
+            <div id="speedDisplay" class="text-5xl font-bold cyber-text text-white">--</div>
+            <div class="text-sm font-medium text-purple-300">Mbps Download</div>
+        </div>
+        <div id="scan-overlay" class="absolute inset-0 overflow-hidden rounded-full hidden">
+            <div class="scan-line"></div>
+        </div>
+    </div>
+    
+    <!-- Status & Button -->
+    <div class="text-center space-y-4">
+        <div id="status" class="text-sm text-slate-400 h-5 transition-colors">Ready to begin analysis.</div>
+        <button id="startBtn" class="start-btn cyber-text text-lg font-bold text-white px-8 py-3 rounded-lg w-full">
+            Initiate Test
+        </button>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="grid grid-cols-2 gap-3 text-center text-sm pt-4 border-t border-purple-900/50">
+        <div class="glass-card p-3 rounded-lg"><div class="text-slate-400 text-xs uppercase cyber-text">Latency</div><div id="latency" class="text-xl font-semibold text-white">- ms</div></div>
+        <div class="glass-card p-3 rounded-lg"><div class="text-slate-400 text-xs uppercase cyber-text">Upload (est.)</div><div id="upload" class="text-xl font-semibold text-white">- Mbps</div></div>
+        <div class="glass-card p-3 rounded-lg"><div class="text-slate-400 text-xs uppercase cyber-text">Quality</div><div id="effectiveType" class="text-xl font-semibold text-white capitalize">-</div></div>
+        <div class="glass-card p-3 rounded-lg"><div class="text-slate-400 text-xs uppercase cyber-text">Samples</div><div id="samples" class="text-xl font-semibold text-white">0</div></div>
+    </div>
+
+    <!-- AI Tools -->
+    <div id="gemini-analysis-container" class="hidden pt-4 border-t border-purple-900/50">
+        <h2 class="text-lg font-semibold text-white flex items-center gap-2 cyber-text uppercase">
+            AI Analysis
+        </h2>
+         <div class="flex gap-2 mt-3">
+            <button id="analyzeBtn" class="ai-btn flex-1 text-xs text-purple-200 px-3 py-2 rounded-md disabled:opacity-50 disabled:cursor-not-allowed">
+                Analyze Results
+            </button>
+            <button id="optimizeBtn" class="ai-btn flex-1 text-xs text-purple-200 px-3 py-2 rounded-md disabled:opacity-50 disabled:cursor-not-allowed">
+                Suggest Optimizations
+            </button>
+        </div>
+        <div id="gemini-result" class="glass-card p-3 rounded-lg mt-2 text-sm text-slate-300 min-h-[100px] max-h-48 overflow-y-auto">
+            <p class="text-slate-400">Run a test to enable AI analysis.</p>
+        </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

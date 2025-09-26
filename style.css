@@ -1,0 +1,76 @@
+:root {
+  --accent-color: #9333ea; 
+  --glow-color: rgba(147, 51, 234, 0.6);
+  --bg-dark: #0c0a09;
+  --bg-card: rgba(12, 10, 9, 0.6);
+  --border-color: rgba(168, 85, 247, 0.2);
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  background-image: 
+    linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  overflow: hidden;
+}
+.main-container::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 60%);
+  transform: translate(-50%, -50%);
+  filter: blur(150px);
+  opacity: 0.2;
+  pointer-events: none;
+}
+.glass-card {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 0 50px rgba(0,0,0,0.5), inset 0 0 10px rgba(168, 85, 247, 0.1);
+  transform: perspective(1000px) scale(0.95);
+  opacity: 0;
+  animation: fadeIn 1s ease-out forwards;
+}
+@keyframes fadeIn {
+  to { opacity: 1; transform: perspective(1000px) scale(1); }
+}
+.gauge-fill {
+  transition: transform 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.start-btn {
+  position: relative;
+  background: var(--accent-color);
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
+  box-shadow: 0 0 15px var(--glow-color);
+  transition: all 0.3s ease;
+}
+.start-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--glow-color);
+}
+.start-btn:disabled {
+  background: #3f3f46;
+  cursor: wait;
+  box-shadow: none;
+}
+.cyber-text {
+  font-family: 'Chakra Petch', sans-serif;
+}
+.scan-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+  animation: scan 2s ease-in-out infinite;
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); opacity: 0.3; }
+  50% { opacity: 0.7; }
+  100% { transform: translateY(100%); opacity: 0.3; }
+}
